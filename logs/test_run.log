@@ -1,0 +1,33 @@
+Timestamp: 2025-12-29T06:09:25.556769 UTC
+Collected test items: 0
+Executed tests: 31
+--- pytest output (stdout) ---
+...............................                                          [100%]
+============================== warnings summary ===============================
+tests/test_utils.py::test_utc_now_iso_format
+  D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-prime-new\v-JianzhangDong_25_12_29_case1\app\utils.py:4: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().isoformat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 1 warning in 0.10s
+--- coverage report ---
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+app\__init__.py            1      0   100%
+app\auth.py                5      0   100%
+app\config.py              8      1    88%   12
+app\discount.py            6      0   100%
+app\errors.py              7      0   100%
+app\logger.py             12      0   100%
+app\order_service.py      12      0   100%
+app\permissions.py         6      0   100%
+app\pricing.py             6      0   100%
+app\repository.py         13      1    92%   9
+app\user_service.py       10      0   100%
+app\utils.py               5      0   100%
+app\validators.py         10      0   100%
+auto_test.py              67     52    22%   20-24, 28-34, 39-49, 53, 57-103, 107
+----------------------------------------------------
+TOTAL                    168     54    68%
+pytest exit code: 0
+coverage report exit code: 0
