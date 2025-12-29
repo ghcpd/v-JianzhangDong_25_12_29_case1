@@ -1,0 +1,70 @@
+PYTEST OUTPUT:
+
+...............................                                          [100%]
+============================== warnings summary ===============================
+tests/test_utils.py::test_utc_now_iso_is_recent_and_isoformat
+  D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-m23a1s255\v-JianzhangDong_25_12_29_case1\app\utils.py:4: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().isoformat()
+
+tests/test_utils.py::test_utc_now_iso_is_recent_and_isoformat
+  D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-m23a1s255\v-JianzhangDong_25_12_29_case1\tests\test_utils.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert datetime.utcnow() - dt < timedelta(seconds=5)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 2 warnings in 0.09s
+
+TESTS_COLLECTED: 31
+
+
+COVERAGE OUTPUT (scoped to 'app/'):
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-7.4.0, pluggy-1.6.0
+rootdir: D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-m23a1s255\v-JianzhangDong_25_12_29_case1
+plugins: cov-4.1.0
+collected 31 items
+
+tests\test_auth.py ...                                                   [  9%]
+tests\test_config.py ..                                                  [ 16%]
+tests\test_discount.py ...                                               [ 25%]
+tests\test_errors.py ..                                                  [ 32%]
+tests\test_logger.py ..                                                  [ 38%]
+tests\test_order_service.py ..                                           [ 45%]
+tests\test_permissions.py ...                                            [ 54%]
+tests\test_pricing.py ....                                               [ 67%]
+tests\test_repository.py ..                                              [ 74%]
+tests\test_user_service.py ..                                            [ 80%]
+tests\test_utils.py ..                                                   [ 87%]
+tests\test_validators.py ....                                            [100%]
+
+============================== warnings summary ===============================
+tests/test_utils.py::test_utc_now_iso_is_recent_and_isoformat
+  D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-m23a1s255\v-JianzhangDong_25_12_29_case1\app\utils.py:4: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().isoformat()
+
+tests/test_utils.py::test_utc_now_iso_is_recent_and_isoformat
+  D:\projects\v-JianzhangDong_25_12_29_case1\oswe-mini-m23a1s255\v-JianzhangDong_25_12_29_case1\tests\test_utils.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert datetime.utcnow() - dt < timedelta(seconds=5)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 31 passed, 2 warnings in 0.16s ========================
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+app\__init__.py            1      0   100%
+app\auth.py                5      0   100%
+app\config.py              8      1    88%   12
+app\discount.py            6      0   100%
+app\errors.py              7      0   100%
+app\logger.py             12      0   100%
+app\order_service.py      12      0   100%
+app\permissions.py         6      0   100%
+app\pricing.py             6      0   100%
+app\repository.py         13      1    92%   9
+app\user_service.py       10      0   100%
+app\utils.py               5      0   100%
+app\validators.py         10      0   100%
+----------------------------------------------------
+TOTAL                    101      2    98%
+
+COVERAGE_PERCENT: 98%
