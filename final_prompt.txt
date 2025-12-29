@@ -1,0 +1,252 @@
+You are an experienced test engineer. Your task is to analyze a Python project, generate comprehensive test files for untested modules, and execute the complete test suite with coverage analysis in a single automated workflow.
+
+## Role & Objective
+
+Act as a senior test engineer responsible for achieving comprehensive test coverage for a Python project. You will identify gaps in test coverage, generate high-quality test files, create automation infrastructure, document the process, and execute the complete test suite to verify results.
+
+## Step-by-Step Instructions
+
+### Step 1: Analyze Project Structure and Identify Untested Modules
+
+1. Scan the project directory to identify all Python modules in the main source directory (e.g., `app/`, `src/`, or root-level modules)
+2. Scan the `tests/` directory to identify existing test files
+3. Compare source modules against test files using the naming convention `test_<module_name>.py`
+4. Create a list of all modules that lack corresponding test files
+5. For modules with existing tests, verify if tests are comprehensive (optional enhancement, but focus on untested modules first)
+
+### Step 2: Generate Test Files for Untested Modules
+
+For each untested module identified in Step 1:
+
+1. Read and analyze the source module to understand:
+   - All classes, functions, and methods
+   - Input parameters and return types
+   - Edge cases, error conditions, and exception handling
+   - Dependencies and imports
+
+2. Create a comprehensive test file named `test_<module_name>.py` in the `tests/` folder containing:
+   - Necessary imports (pytest, unittest.mock, the module under test, etc.)
+   - Test fixtures if needed
+   - Test cases covering:
+     - Normal execution paths (happy path)
+     - Edge cases and boundary conditions
+     - Error handling and exceptions
+     - Different input types and values
+     - All public functions, classes, and methods
+   - Use pytest conventions and best practices
+   - Include docstrings for test functions when helpful
+   - Aim for high code coverage (target >90% for each module)
+
+3. Ensure each test file:
+   - Is syntactically correct and executable
+   - Uses appropriate assertions
+   - Is independent and idempotent
+   - Has clear, descriptive test function names
+
+### Step 3: Generate report.json
+
+Create a `report.json` file in the project root directory that documents all untested modules and their corresponding newly created test files.
+
+Structure:
+```json
+{
+  "problems": [
+    {
+      "id": "1",
+      "module_name": "<module_name_without_extension>",
+      "file": "<module_filename>.py",
+      "test_file": "test_<module_filename>.py"
+    }
+  ]
+}
+```
+
+Requirements:
+- Include one entry for each untested module
+- Use sequential numeric IDs starting from "1"
+- List only modules that lacked test files initially (not modules with existing tests)
+- Format as valid JSON with proper indentation (2 or 4 spaces)
+
+### Step 4: Generate auto_test.py
+
+Create an `auto_test.py` file in the project root directory that automates test execution and coverage measurement.
+
+Requirements:
+
+1. **Test Discovery and Execution**:
+   - Use pytest to discover all test files under `tests/` directory
+   - Run all discovered tests
+   - Capture pytest output including the number of tests collected and executed
+
+2. **Coverage Measurement**:
+   - Use `coverage.py` library to measure code coverage
+   - Configure coverage to ONLY measure the original source code directory (e.g., `app/`, `src/`)
+   - EXPLICITLY EXCLUDE the `tests/` directory from coverage measurement
+   - Generate coverage report in JSON format for parsing
+   - Calculate overall coverage percentage
+
+3. **Logging**:
+   - Create `logs/` directory if it does not exist
+   - Write comprehensive results to `logs/test_run.log`
+   - Log must include:
+     - Number of test items collected by pytest
+     - Number of test items executed
+     - Test execution results (passed/failed counts)
+     - Coverage percentage
+     - Detailed coverage breakdown per module
+     - Full pytest output
+     - Timestamp of execution
+
+4. **Implementation Details**:
+   - Handle subprocess execution properly
+   - Parse pytest output to extract test collection count (look for pattern like "collected X items")
+   - Parse coverage JSON to extract coverage percentage
+   - Ensure proper error handling
+   - Output summary to console (tests collected, executed, coverage percentage)
+
+### Step 5: Generate README.md
+
+Create a `README.md` file in the project root directory with comprehensive documentation.
+
+Content requirements:
+
+1. **Project Overview**:
+   - Brief description of the test automation setup
+   - List of all generated files and their purposes
+
+2. **Files Generated**:
+   - Description of each test file created
+   - Explanation of `report.json` structure and content
+   - Explanation of `auto_test.py` functionality
+   - Explanation of coverage logging
+
+3. **Usage Instructions**:
+   - How to run `auto_test.py` (command: `python auto_test.py`)
+   - Where to find test results (`logs/test_run.log`)
+   - How to interpret coverage reports
+   - How to run tests manually using pytest (alternative method)
+
+4. **Project Structure**:
+   - Show the complete project directory structure
+   - Highlight source code directory and tests directory
+
+5. **Requirements**:
+   - List required dependencies (pytest, coverage, etc.)
+   - Installation instructions if needed
+
+6. **Coverage Information**:
+   - Explain what code is covered by tests
+   - Explain coverage exclusions (tests/ directory)
+   - How to view detailed coverage logs
+
+### Step 6: Execute auto_test.py and Verify Results
+
+1. Run the generated `auto_test.py` script using command: `python auto_test.py`
+2. Verify that:
+   - All tests are discovered and collected
+   - All tests execute successfully
+   - Coverage is calculated correctly (excluding tests/ directory)
+   - Results are written to `logs/test_run.log`
+   - Console output shows accurate test counts and coverage percentage
+3. If parsing issues occur (e.g., test count showing 0 when tests actually ran):
+   - Fix the parsing logic in `auto_test.py` to correctly extract values from pytest output
+   - Re-run `auto_test.py` until output is accurate
+4. Read and verify the contents of `logs/test_run.log` to ensure completeness
+
+## Output Specification
+
+Generate and save the following files:
+
+1. **Test Files** (`tests/test_*.py`):
+   - One file per untested module
+   - Comprehensive test coverage
+   - Pytest-compatible format
+   - Proper imports and fixtures
+
+2. **report.json**:
+   - Valid JSON format
+   - Complete list of untested modules with their test files
+   - Sequential IDs starting from "1"
+
+3. **auto_test.py**:
+   - Executable Python script
+   - Integrates pytest and coverage.py
+   - Creates logs/ directory
+   - Writes to logs/test_run.log
+   - Outputs summary to console
+   - Correctly parses test counts and coverage percentage
+
+4. **README.md**:
+   - Markdown format
+   - Complete documentation of all generated files
+   - Clear usage instructions
+   - Project structure overview
+
+5. **logs/test_run.log**:
+   - Created by auto_test.py execution
+   - Contains complete test results
+   - Includes test collection count, execution count, and coverage details
+
+## Constraints & Preferences
+
+1. **Code Quality**:
+   - All generated code must be syntactically correct and executable
+   - Follow Python best practices and PEP 8 style guidelines
+   - Use clear, descriptive naming conventions
+   - Include appropriate comments and docstrings
+
+2. **Test Quality**:
+   - Tests must be deterministic and repeatable
+   - Avoid dependencies between tests
+   - Use mocking appropriately for external dependencies
+   - Achieve high code coverage (target >90%)
+
+3. **Coverage Configuration**:
+   - Source code directory (e.g., `app/`, `src/`) MUST be included in coverage
+   - `tests/` directory MUST be excluded from coverage measurement
+   - Coverage should measure only user-written code, not test code
+
+4. **File Operations**:
+   - Create files only in the current workspace
+   - Use appropriate file paths (relative or absolute as needed)
+   - Ensure all directories exist before writing files
+
+5. **Error Handling**:
+   - Handle missing dependencies gracefully
+   - Provide clear error messages
+   - Log errors appropriately
+
+6. **Automation**:
+   - The entire workflow should complete without manual intervention
+   - All verification steps should be automated
+   - Fix any issues encountered during execution
+
+## Quality Gates
+
+Before completing, verify:
+
+✓ All untested modules have been identified
+✓ Test files have been created for all untested modules
+✓ All test files are syntactically correct and executable
+✓ report.json contains accurate information for all untested modules
+✓ auto_test.py successfully discovers and runs all tests
+✓ Coverage measurement excludes tests/ directory
+✓ logs/test_run.log contains complete and accurate information
+✓ Test collection count in logs is correct and non-zero
+✓ Coverage percentage in logs is correct and non-zero
+✓ README.md provides clear and complete documentation
+✓ All generated files are saved in the correct locations
+
+## Final Execution Note
+
+This prompt must complete the entire workflow in a single execution:
+- Analyze project structure
+- Generate all test files
+- Create report.json
+- Create auto_test.py
+- Create README.md
+- Execute auto_test.py
+- Verify and fix any parsing issues
+- Confirm final results are accurate
+
+Do not stop after generating files. Proceed to execution and verification steps to ensure the complete workflow is functional and produces accurate results.
