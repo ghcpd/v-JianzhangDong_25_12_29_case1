@@ -1,0 +1,20 @@
+Tests collected: 34
+Tests executed: 34
+Coverage report:
+Name                   Stmts   Miss  Cover
+------------------------------------------
+app\__init__.py            1      0   100%
+app\auth.py                5      0   100%
+app\config.py              8      1    88%
+app\discount.py            6      0   100%
+app\errors.py              7      0   100%
+app\logger.py             12      0   100%
+app\order_service.py      12      0   100%
+app\permissions.py         6      0   100%
+app\pricing.py             6      0   100%
+app\repository.py         13      1    92%
+app\user_service.py       10      0   100%
+app\utils.py               5      0   100%
+app\validators.py         10      0   100%
+------------------------------------------
+TOTAL                    101      2    98%
